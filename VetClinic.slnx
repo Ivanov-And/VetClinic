@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="VetClinic.Tests/VetClinic.Tests.csproj" />
+  <Project Path="VetClinic.UiTests/VetClinic.UiTests.csproj" />
+  <Project Path="VetClinic.Web/VetClinic.Web.csproj" />
+</Solution>

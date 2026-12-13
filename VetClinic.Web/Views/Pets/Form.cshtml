@@ -1,0 +1,33 @@
+@model Pet
+@{
+    var isNew = Model.Id == 0;
+    var action = isNew ? "Create" : "Edit";
+    ViewData["Title"] = isNew ? "Додати тварину" : "Редагувати тварину";
+}
+
+<form asp-action="@action" method="post" novalidate>
+    <div asp-validation-summary="ModelOnly" class="error-text" id="form-error"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="field">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name" class="error-text"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Species"></label>
+        <input asp-for="Species" />
+        <span asp-validation-for="Species" class="error-text"></span>
+    </div>
+    <div class="field">
+        <label asp-for="BirthDate"></label>
+        <input asp-for="BirthDate" />
+        <span asp-validation-for="BirthDate" class="error-text"></span>
+    </div>
+    <div class="field">
+        <label asp-for="OwnerId"></label>
+        <select asp-for="OwnerId" asp-items="ViewBag.Owners"><option value="0">Оберіть власника</option></select>
+        <span asp-validation-for="OwnerId" class="error-text"></span>
+    </div>
+    <button type="submit" id="save-button">Зберегти</button>
+    <a asp-action="Index">Назад</a>
+</form>

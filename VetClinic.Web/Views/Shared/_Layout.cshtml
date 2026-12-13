@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Ветклініка</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <nav>
+        <a asp-controller="Home" asp-action="Index" id="nav-home">🐾 Ветклініка</a>
+        <a asp-controller="Owners" asp-action="Index" id="nav-owners">Власники</a>
+        <a asp-controller="Pets" asp-action="Index" id="nav-pets">Тварини</a>
+        <a asp-controller="Vets" asp-action="Index" id="nav-vets">Лікарі</a>
+        <a asp-controller="Visits" asp-action="Index" id="nav-visits">Візити</a>
+    </nav>
+    <main>
+        @if (TempData["Success"] is string ok) { <p class="alert ok" id="success-message">@ok</p> }
+        @if (TempData["Error"] is string error) { <p class="alert error" id="error-message">@error</p> }
+        <h1>@ViewData["Title"]</h1>
+        @RenderBody()
+    </main>
+</body>
+</html>

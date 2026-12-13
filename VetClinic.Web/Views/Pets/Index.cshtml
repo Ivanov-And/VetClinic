@@ -1,0 +1,32 @@
+@model List<Pet>
+@{ ViewData["Title"] = "Тварини"; }
+
+<p><a class="button" asp-action="Create" id="create-link">Додати тварину</a></p>
+
+@if (Model.Count == 0)
+{
+    <p id="empty-message">Записів ще немає.</p>
+}
+else
+{
+    <table id="items">
+        <thead><tr><th>Кличка</th><th>Вид</th><th>Дата народження</th><th>Власник</th><th>Дії</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Species</td>
+                <td>@item.BirthDate.ToString("dd.MM.yyyy")</td>
+                <td>@item.Owner?.FullName</td>
+                <td class="actions">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="edit-link">Редагувати</a>
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post">
+                        <button type="submit" class="delete-button">Видалити</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

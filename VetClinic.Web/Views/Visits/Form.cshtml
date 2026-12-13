@@ -1,0 +1,33 @@
+@model Visit
+@{
+    var isNew = Model.Id == 0;
+    var action = isNew ? "Create" : "Edit";
+    ViewData["Title"] = isNew ? "Додати візит" : "Редагувати візит";
+}
+
+<form asp-action="@action" method="post" novalidate>
+    <div asp-validation-summary="ModelOnly" class="error-text" id="form-error"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="field">
+        <label asp-for="PetId"></label>
+        <select asp-for="PetId" asp-items="ViewBag.Pets"><option value="0">Оберіть тварину</option></select>
+        <span asp-validation-for="PetId" class="error-text"></span>
+    </div>
+    <div class="field">
+        <label asp-for="VetId"></label>
+        <select asp-for="VetId" asp-items="ViewBag.Vets"><option value="0">Оберіть лікаря</option></select>
+        <span asp-validation-for="VetId" class="error-text"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Start"></label>
+        <input asp-for="Start" />
+        <span asp-validation-for="Start" class="error-text"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" />
+        <span asp-validation-for="Price" class="error-text"></span>
+    </div>
+    <button type="submit" id="save-button">Зберегти</button>
+    <a asp-action="Index">Назад</a>
+</form>

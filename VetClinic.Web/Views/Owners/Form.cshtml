@@ -1,0 +1,28 @@
+@model Owner
+@{
+    var isNew = Model.Id == 0;
+    var action = isNew ? "Create" : "Edit";
+    ViewData["Title"] = isNew ? "Додати власника" : "Редагувати власника";
+}
+
+<form asp-action="@action" method="post" novalidate>
+    <div asp-validation-summary="ModelOnly" class="error-text" id="form-error"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="field">
+        <label asp-for="FullName"></label>
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName" class="error-text"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Phone"></label>
+        <input asp-for="Phone" placeholder="+380XXXXXXXXX" />
+        <span asp-validation-for="Phone" class="error-text"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" class="error-text"></span>
+    </div>
+    <button type="submit" id="save-button">Зберегти</button>
+    <a asp-action="Index">Назад</a>
+</form>
